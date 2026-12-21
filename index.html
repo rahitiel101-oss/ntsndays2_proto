@@ -2013,6 +2013,7 @@ var LINE_PEOPLE={
   akira:{name:"あきら",av:LINE_AV.none},         // 晶
   kami:{name:"加耳",av:LINE_AV.none}
 };
+/* ゾンビ撲滅委員会：シン・夏生・真冬・虎丸・晶・周・加耳の7人 */
 /* トークは相手ごと。シナリオで {lineShow:"m1"} や {phoneWait:"natsu:n1"} のように「相手:かたまり」で受け取る（相手を省くと全トークから探す） */
 var LINE_TALKS={
   sakamoto:{with:"sakamoto",chunks:{}},
@@ -2111,7 +2112,7 @@ var LINE_TALKS={
       {"from": "shin", "time": "11:42", "t": "絶対に送るなよ！？！？", "read": true}
     ]}
   }},
-  group:{title:"ゾンビ撲滅委員会✩.*˚",members:6,av:LINE_AV.group,chunks:{
+  group:{title:"ゾンビ撲滅委員会✩.*˚",members:7,av:LINE_AV.group,chunks:{
     ch6_group_01:{msgs:[   // グループ作成（準備室）
       {"date": "11/10(火)"},
       {"from": "nyao", "time": "11:50", "t": "立ち上げたよ！"},
@@ -2123,9 +2124,9 @@ var LINE_TALKS={
       {"from": "nyao", "time": "11:53", "t": "さっすが、行動が早いネ✩.*˚"}
     ]},
     ch6_group_02:{msgs:[   // ここから未読（準備室）
-      {"from": "shin", "time": "11:54", "t": "え、俺、今、F棟の準備室に隠れてんだけど、近くに薬作ったヤツがいるってことか？", "read": 5},
+      {"from": "shin", "time": "11:54", "t": "え、俺、今、F棟の準備室に隠れてんだけど、近くに薬作ったヤツがいるってことか？", "read": 6},
       {"from": "natsu", "time": "11:54", "t": "わかんねーけど、その可能性が高い"},
-      {"from": "shin", "time": "11:55", "t": "じゃあ俺がそいつ見つけ出した方が良くね？", "read": 5},
+      {"from": "shin", "time": "11:55", "t": "じゃあ俺がそいつ見つけ出した方が良くね？", "read": 6},
       {"from": "natsu", "time": "11:55", "t": "お前はゾンビに狙われるから、一旦隠れといて"},
       {"from": "nyao", "time": "11:55", "t": "そうそう、どうして狙われるのか、原因がわかるまではじっとしてるのが良いんじゃない？"},
       {"from": "natsu", "time": "11:56", "t": "原因はだいたいわかった"},
@@ -2242,7 +2243,8 @@ function openLine(mode,talk){
     _lineTalk=talk; renderLine();
     var body=document.getElementById("lp-body"); body.scrollTop=0;
     if(body.scrollHeight>body.clientHeight+8) hint.classList.remove("off"); else hint.classList.add("off");
-  } else renderList();
+  } else if(talk){ _lineTalk=talk; renderLine(); }   // 未読があればそこから、なければ一番下
+  else renderList();
   requestAnimationFrame(function(){ovEl.classList.add("on");});
 }
 
@@ -2537,7 +2539,11 @@ function openPhone(){
   _phoneView=true; _phonePrevBlock=blockTap; blockTap=true;
   if(typeof stopAuto==="function"&&autoAdvance) stopAuto();
   document.getElementById("scroll-img-next").textContent="閉じる";
-  openLine("phone");   // 未読があればそこから、なければ一番新しいところを表示
+  // 通知が来ているトークを直接開く（なければ最後に見ていたトーク）。トーク一覧は左上の「＜」からだけ
+  var tk=(_phoneWaiting&&_phoneWaitTalk)?_phoneWaitTalk:null;
+  if(!tk) _lineOrder.some(function(t){ if(lineUnreadCount(t)>0){ tk=t; return true; } return false; });
+  if(!tk) tk=(_lineTalk&&_lineRecv[_lineTalk])?_lineTalk:_lineOrder[0];
+  openLine("phone",tk);
   _scrollImgOpen=true;_scrollImgClosing=false;
 }
 /* 校内マップ：画面に収まる大きさで表示し、ピンチ・ダブルタップ・ホイール・＋－で拡大、ドラッグで移動 */
