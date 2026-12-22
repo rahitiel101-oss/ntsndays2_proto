@@ -905,6 +905,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;touch-action:ma
 #scroll-img-box img.lp-pic{display:block;width:12.5em;max-width:100%;height:auto;border-radius:.9em;}
 #scroll-img-box img.lp-pic.tall{width:7.5em;}
 .lp-cnt{font-size:.75em;font-weight:500;margin-left:.3em;opacity:.85;}
+.lp-at{color:#2f6fd6;font-weight:700;}
 </style>
 </head>
 <body>
@@ -2014,7 +2015,7 @@ var LINE_PEOPLE={
   amane:{name:"四ツ村周",av:LINE_AV.none},
   nyao:{name:"nyao ᐢ. ̫.ᐢ",av:LINE_AV.nyao},   // 虎丸
   akira:{name:"あきら",av:LINE_AV.akira},         // 晶
-  kami:{name:"加耳",av:LINE_AV.kami}
+  kami:{name:"カジ",av:LINE_AV.kami}   // 加耳
 };
 /* ゾンビ撲滅委員会：シン・夏生・真冬・虎丸・晶・周・加耳の7人 */
 /* トークは相手ごと。シナリオで {lineShow:"m1"} や {phoneWait:"natsu:n1"} のように「相手:かたまり」で受け取る（相手を省くと全トークから探す） */
@@ -2134,8 +2135,24 @@ var LINE_TALKS={
       {"from": "nyao", "time": "11:55", "t": "そうそう、どうして狙われるのか、原因がわかるまではじっとしてるのが良いんじゃない？"},
       {"from": "natsu", "time": "11:56", "t": "原因はだいたいわかった"},
       {"from": "akira", "time": "11:56", "t": "え！そうなんですか！"},
-      {"from": "natsu", "time": "11:56", "t": "黄色から金色みたいな色に寄ってくるらしい"},
+      {"from": "natsu", "time": "11:56", "t": "黄色とか金色みたいな色に寄ってくるらしい"},
       {"from": "nyao", "time": "11:57", "t": "あ～！だからピヨちゃんの着ぐるみ着た生徒が襲われてるって情報入ってきてたんだ"}
+    ]},
+    ch6_group_03:{msgs:[   // ここから未読（まだ本編で届けていない）
+      {"from": "amane", "t": "じゃあ、シンの頭さえ覆ってしまえば、隠れる必要はないんじゃないか？", "time": "11:58"},
+      {"from": "akira", "t": "そうですね！シンさん、帽子になりそうなものないですかね？", "time": "11:59"},
+      {"from": "natsu", "t": "@シン\nもうすぐF棟着くから、そのまま待って", "time": "11:59"},
+      {"from": "nyao", "t": "頑張って～", "time": "12:00"},
+      {"from": "kami", "t": "食堂にいるが、今のところ何の音も聞こえないから、E棟には誰も来ていないようだ", "time": "12:00"},
+      {"from": "akira", "t": "じゃあ堀口さんはやっぱりF棟ですかね", "time": "12:01"},
+      {"from": "natsu", "t": "着いたけど、準備室だよな？", "time": "12:03"},
+      {"from": "natsu", "t": "どこ？", "time": "12:03"},
+      {"from": "natsu", "t": "段ボールだらけなんだけど", "time": "12:03"},
+      {"from": "natsu", "t": "この中のどれかに隠れてんの？", "time": "12:04"},
+      {"from": "natsu", "t": "開けていってるけどキリがねー", "time": "12:06"},
+      {"from": "natsu", "t": "@シン\nどこいる？", "time": "12:06"},
+      {"from": "akira", "t": "シンさんどうしたんでしょう？", "time": "12:06"},
+      {"from": "natsu", "t": "おーい", "time": "12:07"}
     ]}
   }}
 };
@@ -2189,7 +2206,7 @@ function renderLine(){ // 個別のトーク画面
       var meta=(m.read===true?'既読<br>':m.read?'既読 '+m.read+'<br>':'')+lineEsc(m.time||"");
       var bub=m.file?('<button class="lp-bub lp-file" data-action="'+(m.file.action||"")+'" aria-label="'+lineEsc(m.file.name)+'"><span class="lp-fi">'+LINE_ICONS.doc+'</span><span><b>'+lineEsc(m.file.name)+'</b><small>'+lineEsc(m.file.size||"")+'</small></span></button>')
                     :m.photo?(LINE_PHOTOS[m.photo]?('<img class="lp-pic'+(LINE_PHOTO_TALL[m.photo]?' tall':'')+'" src="'+LINE_PHOTOS[m.photo]+'" alt="'+lineEsc(m.photo)+'">'):('<div class="lp-photo">'+LINE_ICONS.pic+'<small>'+lineEsc(m.photo)+'</small></div>'))
-                    :('<div class="lp-bub">'+lineEsc(m.t)+'</div>');
+                    :('<div class="lp-bub">'+lineEsc(m.t).replace(/^@(\S+)/,'<span class="lp-at">@$1</span>')+'</div>');
       h+='<div class="lp-row'+(p.me?' me':'')+(cont?' cont':'')+'"><div class="lp-av">'+(p.av?'<img src="'+p.av+'" alt="">':'')+'</div><div class="lp-col"><div class="lp-name">'+lineEsc(p.name)+'</div><div class="lp-line">'+bub+'<div class="lp-meta">'+meta+'</div></div></div></div>';
       prev=m.from;
     });
